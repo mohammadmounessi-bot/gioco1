@@ -1,0 +1,2576 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="terracotta">
+  <title>In giro per negozi — بازی داستانی درس ۱ (Nuovo Espresso 2)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Terracotta style tokens */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+      --surface-paper: #fdfaf5;
+
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+      --outline-featured: #c98a6b;
+      --outline-emerald: #b5d6c9;
+      --outline-error: #e3b5b5;
+
+      --primary: #b84a24;
+      --primary-hover: #9c3c1b;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --secondary: #8f6524;
+      --tertiary: #1d6356;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --error: #b82929;
+      --error-container: #fbeaea;
+      --on-error-container: #7a1818;
+      --on-error: #ffffff;
+
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+
+      /* Shared semantic & focus tokens */
+      --positive: var(--tertiary);
+      --warning: var(--secondary);
+      --focus: var(--primary);
+
+      /* Fonts */
+      --font-fa: 'Vazirmatn', 'Plus Jakarta Sans', sans-serif;
+      --font-headline: 'Vazirmatn', 'Cormorant Garamond', serif;
+      --font-it-display: 'Cormorant Garamond', serif;
+      --font-it-body: 'Plus Jakarta Sans', sans-serif;
+      --font-body: 'Vazirmatn', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Vazirmatn', 'Plus Jakarta Sans', sans-serif;
+      --font-it-label: 'Plus Jakarta Sans', sans-serif;
+
+      /* Type scale */
+      --display-size: clamp(2rem, 1.35rem + 2.6vw, 3.35rem);
+      --headline-size: clamp(1.45rem, 1.15rem + 1.1vw, 2.05rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --it-body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Effects */
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.04);
+      --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.08);
+      --backdrop-scrim: rgb(38 27 21 / 0.45);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, #d8c3b0, #b5893e, #d8c3b0);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.7;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Hero Header */
+    .hero {
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-md);
+      text-align: center;
+    }
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--outline-emerald);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      margin-bottom: var(--space-md);
+    }
+    .hero-title-it {
+      font-family: var(--font-it-display);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+      direction: ltr;
+    }
+    .hero-title-it em {
+      font-style: italic;
+      color: var(--primary);
+    }
+    .hero-title-fa {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.35;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .hero-lede {
+      max-width: 64ch;
+      margin: 0 auto;
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+    }
+
+    /* Brass diamond ornamental divider */
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-block: var(--space-md);
+      color: var(--secondary);
+      font-family: var(--font-it-label);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      direction: ltr;
+    }
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    /* Arch HUD Metrics */
+    .hud-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .arch-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-md) var(--space-sm) var(--space-md);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--outline-featured);
+    }
+    .arch-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .arch-value {
+      font-family: var(--font-it-display);
+      font-weight: 700;
+      font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      line-height: 1.05;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+    }
+    .arch-card.is-featured .arch-value {
+      color: var(--primary);
+    }
+    .arch-sub {
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-weight: 600;
+      margin-top: var(--space-xs);
+    }
+
+    /* Progress bar + chapter stepper */
+    .nav-panel {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--tertiary));
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .chapter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .chapter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-paper);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-in-out), border-color var(--dur-micro) var(--ease-in-out);
+    }
+    .chapter-pill:hover {
+      background: var(--primary-container);
+      border-color: var(--outline-featured);
+    }
+    .chapter-pill.is-done {
+      background: var(--tertiary-container);
+      border-color: var(--outline-emerald);
+      color: var(--on-tertiary-container);
+    }
+    .pill-count {
+      font-family: var(--font-it-label);
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      direction: ltr;
+    }
+    .chapter-pill.is-done .pill-count {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    /* Collapsible Warm-up Guide */
+    .prep-drawer {
+      background: var(--surface-container);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .prep-drawer summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--on-primary-container);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 44px;
+      list-style: none;
+    }
+    .prep-drawer summary::-webkit-details-marker { display: none; }
+    .prep-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--warm-hairline);
+    }
+    .prep-item {
+      background: var(--surface-paper);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .prep-item h4 {
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--primary);
+      font-size: 0.95rem;
+    }
+    .prep-item p {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.65;
+    }
+
+    /* Chapter Section */
+    .chapter-section {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+    .chapter-header {
+      border-right: 4px solid var(--primary);
+      padding-right: var(--space-md);
+    }
+    .chapter-tag-it {
+      font-family: var(--font-it-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--primary);
+      direction: ltr;
+      display: inline-block;
+      margin-bottom: var(--space-xs);
+    }
+    .chapter-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.3;
+      color: var(--on-surface);
+    }
+    .chapter-title-it {
+      font-family: var(--font-it-display);
+      font-weight: 600;
+      font-style: italic;
+      color: var(--secondary);
+      font-size: var(--subhead-size);
+      direction: ltr;
+      display: inline-block;
+      margin-top: 2px;
+    }
+    .chapter-intro {
+      margin: var(--space-xs) 0 0 0;
+      color: var(--on-surface-variant);
+      font-size: 0.95rem;
+    }
+
+    /* Story Paragraph Card */
+    .story-card {
+      background: var(--surface-paper);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .story-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--warm-hairline);
+    }
+    .scene-badge {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .badge-emerald {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--outline-emerald);
+      padding: 4px 12px;
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    /* Italian Paragraph Prose */
+    .story-prose {
+      direction: ltr;
+      text-align: left;
+      font-family: var(--font-it-body);
+      font-size: var(--it-body-size);
+      line-height: 2.15;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .speaker-name {
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* Clickable Vocabulary Words */
+    .vocab-word {
+      appearance: none;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: none;
+      border-bottom: 2px dotted var(--primary);
+      border-radius: 4px;
+      padding: 1px 5px;
+      margin: 0 1px;
+      font-family: var(--font-it-body);
+      font-size: inherit;
+      font-weight: 600;
+      line-height: 1.3;
+      cursor: pointer;
+      display: inline;
+      transition: background-color var(--dur-micro) var(--ease-in-out), color var(--dur-micro) var(--ease-in-out);
+    }
+    .vocab-word:hover, .vocab-word:focus-visible {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Inline Cloze Controls */
+    .inline-select {
+      appearance: auto;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: 4px 10px;
+      min-height: 44px;
+      font-family: var(--font-it-body);
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      vertical-align: middle;
+      margin: 2px 3px;
+      direction: ltr;
+      transition: background-color var(--dur-micro) var(--ease-in-out), box-shadow var(--dur-micro) var(--ease-in-out);
+    }
+    .inline-select:focus-visible {
+      box-shadow: 0 0 0 3px var(--primary-container);
+    }
+    .inline-select.is-correct,
+    .inline-input.is-correct {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary);
+      color: var(--on-tertiary-container);
+    }
+    .inline-select.is-wrong,
+    .inline-input.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-error-container);
+    }
+
+    /* Inline Text Input Cloze Wrapper */
+    .cloze-wrap {
+      display: inline-flex;
+      flex-direction: column;
+      vertical-align: middle;
+      margin: 4px 4px;
+      gap: 2px;
+      direction: ltr;
+    }
+    .cloze-cue {
+      font-family: var(--font-fa);
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--secondary);
+      line-height: 1.2;
+      direction: rtl;
+      text-align: right;
+    }
+    .cloze-input-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .inline-input {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: 4px 10px;
+      min-height: 44px;
+      width: 132px;
+      font-family: var(--font-it-body);
+      font-size: 0.96rem;
+      font-weight: 600;
+      direction: ltr;
+      transition: background-color var(--dur-micro) var(--ease-in-out), box-shadow var(--dur-micro) var(--ease-in-out);
+    }
+    .btn-check-inline {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 10px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color var(--dur-micro) var(--ease-in-out);
+    }
+    .btn-check-inline:hover {
+      background: var(--primary-hover);
+    }
+    .btn-check-inline:disabled {
+      opacity: 0.55;
+      cursor: default;
+    }
+
+    /* Story Card Action Footer (Audio + Flag Translation Toggle) */
+    .story-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--warm-hairline);
+    }
+    .audio-group {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+    }
+    .btn-audio {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-in-out), border-color var(--dur-micro) var(--ease-in-out);
+    }
+    .btn-audio:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn-audio.is-speaking {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-speed {
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0 var(--space-sm);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-paper);
+      color: var(--on-surface-variant);
+      font-family: var(--font-it-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+      direction: ltr;
+    }
+    .btn-speed.is-slow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--outline-featured);
+    }
+    .btn-flag {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 var(--space-sm);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      font-size: 1.25rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color var(--dur-micro) var(--ease-in-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn-flag:hover {
+      background: var(--surface-container);
+    }
+    .btn-flag[aria-expanded="true"] {
+      background: var(--tertiary-container);
+      border-color: var(--outline-emerald);
+    }
+
+    /* Hidden Translation Drawer */
+    .translation-box {
+      background: var(--surface-container-low);
+      border-right: 3px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-size: 0.96rem;
+      color: var(--on-surface);
+      line-height: 1.8;
+    }
+    .translation-box[hidden] {
+      display: none;
+    }
+    .translation-label {
+      display: block;
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Immediate Feedback List underneath each paragraph */
+    .feedback-tray {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .feedback-tray:empty {
+      display: none;
+    }
+    .fb-item {
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.92rem;
+      line-height: 1.65;
+      display: grid;
+      gap: 2px;
+      animation: fadeSlide var(--dur-short) var(--ease-out);
+    }
+    .fb-item.is-correct {
+      background: var(--tertiary-container);
+      border: 1px solid var(--outline-emerald);
+      color: var(--on-tertiary-container);
+    }
+    .fb-item.is-wrong {
+      background: var(--error-container);
+      border: 1px solid var(--outline-error);
+      color: var(--on-error-container);
+    }
+    .fb-head {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      font-weight: 700;
+    }
+    .fb-answer-pill {
+      font-family: var(--font-it-body);
+      background: var(--surface-paper);
+      color: var(--on-surface);
+      padding: 1px 8px;
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      direction: ltr;
+      font-size: 0.88rem;
+    }
+
+    /* End-of-Game Summary & Mistake Recovery */
+    .summary-section {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .summary-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+    }
+    .medals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .medal-card {
+      background: var(--surface-paper);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md);
+      text-align: center;
+      opacity: 0.55;
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .medal-card.is-unlocked {
+      opacity: 1;
+      background: var(--primary-container);
+      border-color: var(--outline-featured);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .medal-title-it {
+      font-family: var(--font-it-display);
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--primary);
+      direction: ltr;
+      margin: var(--space-xs) 0;
+    }
+    .medal-title-fa {
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .medal-desc {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+    }
+    .badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .topic-badge {
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-paper);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .topic-badge.is-earned {
+      background: var(--tertiary-container);
+      border-color: var(--outline-emerald);
+      color: var(--on-tertiary-container);
+    }
+
+    /* Mistake Recovery Cards */
+    .recovery-box {
+      background: var(--surface-paper);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .recovery-item {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .recovery-item.is-recovered {
+      background: var(--tertiary-container);
+      border-color: var(--outline-emerald);
+    }
+    .recovery-sentence {
+      direction: ltr;
+      text-align: left;
+      font-family: var(--font-it-body);
+      font-size: 1rem;
+      margin: 0;
+    }
+    .recovery-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: var(--space-sm);
+    }
+    .btn-primary {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: none;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline);
+      background: var(--surface-paper);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .btn-secondary:hover { background: var(--surface-container); }
+
+    /* Vocabulary Modal / Popup */
+    .vocab-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--backdrop-scrim);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-md);
+      z-index: 50;
+    }
+    .vocab-backdrop[hidden] { display: none; }
+    .vocab-dialog {
+      width: min(460px, 100%);
+      background: var(--surface-paper);
+      border: 1px solid var(--outline-featured);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow-raised);
+      display: grid;
+      gap: var(--space-md);
+      animation: fadeSlide var(--dur-short) var(--ease-out);
+    }
+    .vocab-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      border-bottom: var(--warm-hairline);
+      padding-bottom: var(--space-sm);
+    }
+    .vocab-term {
+      font-family: var(--font-it-display);
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.1;
+      direction: ltr;
+      margin: 0;
+    }
+    .vocab-pos {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+      margin-top: 4px;
+    }
+    .btn-close {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .vocab-row {
+      display: grid;
+      gap: 2px;
+    }
+    .vocab-row-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+    }
+    .vocab-row-it {
+      direction: ltr;
+      text-align: left;
+      font-family: var(--font-it-body);
+      font-size: 0.98rem;
+      color: var(--on-surface);
+    }
+
+    .tts-notice {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--outline-featured);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.88rem;
+    }
+    .tts-notice[hidden] { display: none; }
+
+    .site-footer {
+      text-align: center;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      padding-bottom: var(--space-xl);
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-sm); gap: var(--space-md); }
+      .hud-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .story-card { padding: var(--space-md); }
+      .inline-input { width: 112px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Hero Header (Static) -->
+    <header class="hero">
+      <div class="hero-kicker">
+        <i data-lucide="sparkles" width="15" height="15" aria-hidden="true"></i>
+        <span>آمادگی درس ۱ · کتاب <bdi dir="ltr">Nuovo Espresso 2</bdi></span>
+      </div>
+      <h1 class="hero-title-it">In giro per <em>negozi</em></h1>
+      <h2 class="hero-title-fa">یک بعدازظهر خرید در رم: داستان تعاملی و گام‌به‌گام</h2>
+      <p class="hero-lede">
+        داریو برای جشن فارغ‌التحصیلی دوستش سوفیا به دنبال لباس شیک است. همراه او و النا به خیابان <bdi dir="ltr">Via del Corso</bdi> بروید، جاهای خالی را مستقیماً در دل داستان پر کنید، به تلفظ ایتالیایی گوش دهید و واژگان تازه را با لمس هر کلمه کشف کنید.
+      </p>
+      <div class="ornament-rule"><span>◆</span><span>ROMA · BOUTIQUE &amp; STILE</span><span>◆</span></div>
+    </header>
+
+    <!-- Live Gamification HUD -->
+    <section class="hud-grid" aria-label="وضعیت امتیاز و پیشرفت">
+      <div class="arch-card is-featured">
+        <div class="arch-label">امتیاز کل</div>
+        <div class="arch-value" id="hud-score">0</div>
+        <div class="arch-sub">هدف: 280+</div>
+      </div>
+      <div class="arch-card">
+        <div class="arch-label">دقت پاسخ اول</div>
+        <div class="arch-value" id="hud-accuracy">100%</div>
+        <div class="arch-sub" id="hud-accuracy-sub">بدون خطا</div>
+      </div>
+      <div class="arch-card">
+        <div class="arch-label">پیشرفت داستان</div>
+        <div class="arch-value" id="hud-progress">0/28</div>
+        <div class="arch-sub" id="hud-progress-sub">۵ فصل تعاملی</div>
+      </div>
+      <div class="arch-card">
+        <div class="arch-label">رشته پاسخ درست</div>
+        <div class="arch-value" id="hud-streak">0</div>
+        <div class="arch-sub" id="hud-best-streak">رکورد: 0</div>
+      </div>
+    </section>
+
+    <!-- Chapter Progress & Navigation -->
+    <nav class="nav-panel" aria-label="مسیر فصل‌های داستان">
+      <div class="progress-header">
+        <strong>نقشه فصل‌ها (انتخاب سریع بخش)</strong>
+        <span class="badge-emerald" id="nav-status-badge">شروع ماجراجویی در رم</span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="28" aria-valuenow="0" id="main-progress-bar">
+        <div class="progress-fill" id="main-progress-fill"></div>
+      </div>
+      <div class="chapter-pills" id="chapter-pills"></div>
+    </nav>
+
+    <!-- Optional Quick Grammar Warm-Up -->
+    <details class="prep-drawer">
+      <summary>
+        <span>نکته طلایی پیش از شروع (نمای کلی نکات گرامری درس ۱)</span>
+        <i data-lucide="chevron-down" width="18" height="18" aria-hidden="true"></i>
+      </summary>
+      <div class="prep-grid">
+        <div class="prep-item">
+          <h4>۱. فعل <bdi dir="ltr">piacere</bdi> و ضمایر غیرمستقیم</h4>
+          <p>برای اسم مفرد از <bdi dir="ltr">piace</bdi> و برای جمع از <bdi dir="ltr">piacciono</bdi> استفاده کنید. ضمایر: <bdi dir="ltr">mi, ti, gli, le, ci, vi</bdi>.</p>
+        </div>
+        <div class="prep-item">
+          <h4>۲. صفت‌های اشاره <bdi dir="ltr">questo / quello</bdi></h4>
+          <p><bdi dir="ltr">quello</bdi> پیش از اسم مثل حرف تعریف معین تغییر می‌کند: <bdi dir="ltr">quel, quello, quell', quella, quei, quegli, quelle</bdi>.</p>
+        </div>
+        <div class="prep-item">
+          <h4>۳. فرق <bdi dir="ltr">molto</bdi> و <bdi dir="ltr">troppo</bdi></h4>
+          <p><bdi dir="ltr">molto</bdi> یعنی «خیلی» (مثبت)، اما <bdi dir="ltr">troppo</bdi> یعنی «بیش از حد» (منفی و زیاده‌ازاندازه). پیش از اسم جمع هر دو صرف می‌شوند (<bdi dir="ltr">troppi</bdi>).</p>
+        </div>
+        <div class="prep-item">
+          <h4>۴. امر غیررسمی (<bdi dir="ltr">tu</bdi>) و مقایسه</h4>
+          <p>گروه <bdi dir="ltr">-are</bdi> ← <bdi dir="ltr">-a</bdi> (<bdi dir="ltr">guarda!</bdi>)، گروه‌های <bdi dir="ltr">-ere/-ire</bdi> ← <bdi dir="ltr">-i</bdi> (<bdi dir="ltr">prendi!</bdi>)، امر منفی ← <bdi dir="ltr">non + مصدر</bdi>. در مقایسه: <bdi dir="ltr">più ... di</bdi> برای دو اسم و <bdi dir="ltr">più ... che</bdi> برای دو صفت.</p>
+        </div>
+      </div>
+    </details>
+
+    <div id="tts-notice" class="tts-notice" hidden>
+      پخش صوت ایتالیایی توسط مرورگر شما پشتیبانی نشد یا مسدود است؛ می‌توانید متن و واژگان را با لمس هر بخش تمرین کنید.
+    </div>
+
+    <!-- Story Chapters Container -->
+    <main id="story-root"></main>
+
+    <div class="ornament-rule"><span>◆</span><span>RIEPILOGO &amp; RECUPERO</span><span>◆</span></div>
+
+    <!-- End Summary & Non-Punitive Mistake Recovery -->
+    <section class="summary-section" id="summary-section" aria-label="کارنامه نهایی و جبران اشتباهات">
+      <div class="summary-top">
+        <div>
+          <span class="chapter-tag-it">BILANCIO FINALE</span>
+          <h2 class="chapter-title">کارنامه پایانی و باشگاه جبران بدون جریمه</h2>
+          <p class="chapter-intro" id="summary-subtitle">
+            در این بازی هیچ «باخت» یا قفل‌شدنی وجود ندارد! حتی اگر در اولین تلاش اشتباه کرده باشید، در بخش جبران زیر می‌توانید دوباره تمرین کنید و امتیاز بگیرید.
+          </p>
+        </div>
+        <button type="button" class="btn-secondary" id="reset-game-btn" onclick="handleResetGame(this)">
+          <i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i>
+          <span>شروع دوباره داستان</span>
+        </button>
+      </div>
+
+      <!-- 3 Italian Medals -->
+      <div class="medals-grid" id="medals-grid">
+        <div class="medal-card" id="medal-bronze">
+          <i data-lucide="award" width="32" height="32" aria-hidden="true"></i>
+          <div class="medal-title-it">Esploratore delle Vetrine</div>
+          <h3 class="medal-title-fa">مدال برنز: کاوشگر ویترین‌ها</h3>
+          <p class="medal-desc">تکمیل تمام ۲۸ تمرین در ۵ فصل داستان</p>
+        </div>
+        <div class="medal-card" id="medal-silver">
+          <i data-lucide="medal" width="32" height="32" aria-hidden="true"></i>
+          <div class="medal-title-it">Consulente di Stile</div>
+          <h3 class="medal-title-fa">مدال نقره: مشاور خوش‌سلیقه</h3>
+          <p class="medal-desc">دقت ۶۵٪ به بالا یا جبران تمام اشتباهات</p>
+        </div>
+        <div class="medal-card" id="medal-gold">
+          <i data-lucide="crown" width="32" height="32" aria-hidden="true"></i>
+          <div class="medal-title-it">Maestro di Via del Corso</div>
+          <h3 class="medal-title-fa">مدال طلا: استاد خرید به ایتالیایی</h3>
+          <p class="medal-desc">تکمیل همه تمرین‌ها با دقت ۸۵٪ به بالا</p>
+        </div>
+      </div>
+
+      <!-- Grammar Mastery Badges -->
+      <div>
+        <div class="arch-label" style="text-align: right; margin-bottom: var(--space-sm);">نشان‌های تخصصی گرامری (با تکمیل فصل‌ها آزاد می‌شوند):</div>
+        <div class="badges-row" id="badges-row"></div>
+      </div>
+
+      <!-- Non-Punitive Mistake Recovery Lab -->
+      <div class="recovery-box" id="recovery-box">
+        <div class="progress-header">
+          <div>
+            <h3 style="margin: 0; font-size: var(--subhead-size);">مرور و جبران اشتباهات (بدون جریمه)</h3>
+            <p style="margin: 4px 0 0 0; font-size: 0.9rem; color: var(--on-surface-variant);" id="recovery-intro">
+              هر تمرینی که در آن خطا داشته باشید اینجا جمع می‌شود تا با خیال راحت اصلاحش کنید و +۵ امتیاز جبرانی بگیرید.
+            </p>
+          </div>
+          <span class="badge-emerald" id="recovery-counter">۰ مورد نیازمند مرور</span>
+        </div>
+        <div id="recovery-list"></div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      ساخته‌شده برای آماده‌سازی ذهن زبان‌آموزان فارسی‌زبان پیش از تدریس درس اول کتاب Nuovo Espresso 2 (In giro per negozi)
+    </footer>
+  </div>
+
+  <!-- Clickable Vocabulary Popup -->
+  <div class="vocab-backdrop" id="vocab-backdrop" hidden onclick="closeVocabOnBackdrop(event)">
+    <div class="vocab-dialog" role="dialog" aria-modal="true" aria-labelledby="vocab-modal-term">
+      <div class="vocab-header">
+        <div>
+          <h3 class="vocab-term" id="vocab-modal-term">vetrina</h3>
+          <div class="vocab-pos" id="vocab-modal-pos">اسم مؤنث</div>
+        </div>
+        <div style="display: inline-flex; gap: var(--space-xs);">
+          <button type="button" class="btn-audio" id="vocab-speak-btn" onclick="speakVocabWord()" aria-label="تلفظ ایتالیایی واژه">
+            <i data-lucide="volume-2" width="16" height="16" aria-hidden="true"></i>
+            <span>تلفظ</span>
+          </button>
+          <button type="button" class="btn-close" onclick="closeVocabModal()" aria-label="بستن پنجره واژه">&times;</button>
+        </div>
+      </div>
+      <div class="vocab-row">
+        <span class="vocab-row-label">معنی فارسی</span>
+        <div id="vocab-modal-fa" style="font-weight: 700;"></div>
+      </div>
+      <div class="vocab-row">
+        <span class="vocab-row-label">تعریف یا مترادف ایتالیایی</span>
+        <div class="vocab-row-it" id="vocab-modal-syn"></div>
+      </div>
+      <div class="vocab-row">
+        <span class="vocab-row-label">مثال کاربردی</span>
+        <div class="vocab-row-it" id="vocab-modal-ex"></div>
+      </div>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const VOCAB_DATA = {
+      'festa di laurea': {
+        term: `la festa di laurea`,
+        pos: `عبارت اسمی · مؤنث`,
+        fa: `جشن فارغ‌التحصیلی دانشگاه`,
+        syn: `celebrazione dopo aver finito l'università (laurea = diploma universitario)`,
+        ex: `Domani sera andiamo alla festa di laurea di Sofia.`
+      },
+      'negozi': {
+        term: `andare per negozi`,
+        pos: `عبارت فعلی`,
+        fa: `مغازه‌گردی کردن / خرید رفتن`,
+        syn: `fare shopping, visitare diverse botteghe`,
+        ex: `Il sabato pomeriggio ci piace andare in giro per negozi.`
+      },
+      'vetrina': {
+        term: `la vetrina`,
+        pos: `اسم مؤنث`,
+        fa: `ویترین مغازه`,
+        syn: `finestra del negozio dove si espongono vestiti e oggetti`,
+        ex: `In vetrina c'è una giacca elegante.`
+      },
+      'boutique': {
+        term: `la boutique`,
+        pos: `اسم مؤنث (ثابت)`,
+        fa: `بوتیک / فروشگاه لباس شیک`,
+        syn: `piccolo negozio elegante di moda`,
+        ex: `In centro ci sono molte boutique famose.`
+      },
+      'camicia': {
+        term: `la camicia`,
+        pos: `اسم مؤنث (جمع: le camicie)`,
+        fa: `پیراهن دکمه‌دار مردانه یا زنانه`,
+        syn: `indumento con colletto e bottoni`,
+        ex: `Porto una camicia bianca sotto la giacca.`
+      },
+      'pantaloni': {
+        term: `i pantaloni`,
+        pos: `اسم جمع مذکر`,
+        fa: `شلوار`,
+        syn: `indumento che copre le gambe (sempre plurale in italiano)`,
+        ex: `Questi pantaloni blu sono molto comodi.`
+      },
+      'cotone': {
+        term: `di cotone`,
+        pos: `جنس پارچه`,
+        fa: `نخی / از جنس پنبه`,
+        syn: `fatto con fibra naturale morbida e fresca`,
+        ex: `D'estate preferisco le magliette di cotone.`
+      },
+      'giacca': {
+        term: `la giacca`,
+        pos: `اسم مؤنث (جمع: le giacche)`,
+        fa: `کت`,
+        syn: `capo elegante da mettere sopra la camicia`,
+        ex: `Questa giacca verde ti sta d'incanto!`
+      },
+      'commessa': {
+        term: `la commessa / il commesso`,
+        pos: `اسم مؤنث / مذکر`,
+        fa: `فروشنده مغازه`,
+        syn: `persona che lavora in un negozio e aiuta i clienti`,
+        ex: `La commessa è molto gentile con i clienti.`
+      },
+      'abito': {
+        term: `l'abito`,
+        pos: `اسم مذکر`,
+        fa: `کت‌وشلوار رسمی یا لباس یکسره مجلسی`,
+        syn: `vestito completo ed elegante`,
+        ex: `Per la cerimonia sceglie un abito grigio.`
+      },
+      'a quadri': {
+        term: `a quadri`,
+        pos: `طرح پارچه`,
+        fa: `چهارخانه`,
+        syn: `tessuto con righe incrociate che formano quadrati (fantasia scozzese)`,
+        ex: `Mi piace quella camicia a quadri rossi e neri.`
+      },
+      'cravatta': {
+        term: `la cravatta`,
+        pos: `اسم مؤنث`,
+        fa: `کراوات`,
+        syn: `accessorio elegante che si mette al collo con la camicia`,
+        ex: `Mette la cravatta solo per le occasioni speciali.`
+      },
+      'a righe': {
+        term: `a righe`,
+        pos: `طرح پارچه`,
+        fa: `راه‌راه`,
+        syn: `con linee parallele di diversi colori`,
+        ex: `Ha comprato una maglietta a righe blu e bianche.`
+      },
+      'seta': {
+        term: `di seta`,
+        pos: `جنس پارچه`,
+        fa: `ابریشمی`,
+        syn: `tessuto pregiato, lucido e molto morbido`,
+        ex: `Una cravatta di seta è sempre elegante.`
+      },
+      'stivali': {
+        term: `gli stivali`,
+        pos: `اسم جمع مذکر`,
+        fa: `چکمه / پوتین`,
+        syn: `scarpe alte che coprono la caviglia o la gamba`,
+        ex: `Quando piove metto gli stivali di pelle.`
+      },
+      'maglione': {
+        term: `il maglione`,
+        pos: `اسم مذکر`,
+        fa: `پلیور / ژاکت بافتنی`,
+        syn: `capo caldo a maniche lunghe per l'inverno`,
+        ex: `Questo maglione di lana è caldissimo.`
+      },
+      'lana': {
+        term: `di lana`,
+        pos: `جنس پارچه`,
+        fa: `پشمی`,
+        syn: `materiale caldo ricavato dal pelo delle pecore`,
+        ex: `In inverno porto sempre maglioni di lana.`
+      },
+      'camerino': {
+        term: `il camerino`,
+        pos: `اسم مذکر`,
+        fa: `اتاق پرو`,
+        syn: `piccola stanza nel negozio dove si provano i vestiti`,
+        ex: `Il camerino è in fondo a destra.`
+      },
+      'spalle': {
+        term: `le spalle`,
+        pos: `اسم جمع مؤنث`,
+        fa: `شانه‌ها`,
+        syn: `parte alta della schiena e delle braccia`,
+        ex: `La giacca mi sta un po' stretta sulle spalle.`
+      },
+      'tessuto': {
+        term: `il tessuto`,
+        pos: `اسم مذکر`,
+        fa: `پارچه / بافت لباس`,
+        syn: `materiale con cui è fatto un vestito (stoffa)`,
+        ex: `Questo tessuto è leggero e fresco.`
+      },
+      'taglia': {
+        term: `la taglia`,
+        pos: `اسم مؤنث`,
+        fa: `سایز لباس (برای کفش از numero استفاده می‌شود)`,
+        syn: `misura standard di un capo d'abbigliamento (S, M, L, 48, 50)`,
+        ex: `Che taglia porta? Porto la 48.`
+      },
+      'prezzo': {
+        term: `il prezzo`,
+        pos: `اسم مذکر`,
+        fa: `قیمت`,
+        syn: `quanto costa un prodotto`,
+        ex: `Il prezzo è scritto sull'etichetta.`
+      },
+      'saldi': {
+        term: `i saldi`,
+        pos: `اسم جمع مذکر`,
+        fa: `حراج فصلی`,
+        syn: `periodo in cui i negozi vendono a prezzi ridotti (sconti)`,
+        ex: `A gennaio iniziano i saldi invernali!`
+      },
+      'lino': {
+        term: `di lino`,
+        pos: `جنس پارچه`,
+        fa: `کتانی (پارچه لنین خنک)`,
+        syn: `fibra vegetale naturale, molto fresca e leggermente stropicciata`,
+        ex: `Una giacca di lino è ideale per la primavera.`
+      },
+      'costosa': {
+        term: `costoso / costosa`,
+        pos: `صفت`,
+        fa: `گران‌قیمت`,
+        syn: `caro, che ha un prezzo alto (contrario: economico)`,
+        ex: `Quella borsa è bella, ma troppo costosa.`
+      },
+      'cintura': {
+        term: `la cintura`,
+        pos: `اسم مؤنث`,
+        fa: `کمربند`,
+        syn: `accessorio che si mette intorno alla vita sui pantaloni`,
+        ex: `Una cintura marrone sta bene con i jeans.`
+      },
+      'pelle': {
+        term: `di pelle`,
+        pos: `جنس`,
+        fa: `چرمی`,
+        syn: `materiale resistente naturale (cuoio)`,
+        ex: `Le scarpe di pelle durano molti anni.`
+      },
+      'paia': {
+        term: `un paio (جمع: due paia)`,
+        pos: `اسم مذکر (در جمع مؤنث می‌شود!)`,
+        fa: `یک جفت (کفش، جوراب، عینک...)`,
+        syn: `due oggetti uguali che si usano insieme`,
+        ex: `Ho comprato due paia di scarpe nuove.`
+      },
+      'metà': {
+        term: `la metà`,
+        pos: `اسم مؤنث`,
+        fa: `نصف / نیمه`,
+        syn: `una delle due parti uguali di qualcosa (50%)`,
+        ex: `Con lo sconto pago la metà del prezzo.`
+      },
+      'cassa': {
+        term: `la cassa`,
+        pos: `اسم مؤنث`,
+        fa: `صندوق پرداخت`,
+        syn: `il banco dove si paga in un negozio`,
+        ex: `C'è poca fila alla cassa oggi.`
+      },
+      'contanti': {
+        term: `in contanti`,
+        pos: `عبارت قیدی`,
+        fa: `به صورت نقدی`,
+        syn: `pagare con banconote e monete (non con carta)`,
+        ex: `Posso pagare in contanti o con il bancomat?`
+      },
+      'scontrino': {
+        term: `lo scontrino`,
+        pos: `اسم مذکر`,
+        fa: `رسید خرید / فاکتور صندوق`,
+        syn: `piccolo foglio di carta che conferma il pagamento`,
+        ex: `Conservi lo scontrino se vuole cambiare la taglia.`
+      }
+    };
+
+    const CHAPTERS = [
+      {
+        id: `cap-1`,
+        tagIt: `CAPITOLO 1 · PIACERE & MATERIALI`,
+        titleFa: `فصل ۱: قرار ملاقات روبه‌روی ویترین`,
+        titleIt: `L'appuntamento davanti alla vetrina`,
+        introFa: `تمرکز این فصل: فعل piacere، ضمایر غیرمستقیم (mi, ti, le)، رنگ‌ها و جنس پارچه‌ها.`,
+        badgeTitle: `دوستِ «Piacere»`,
+        paragraphs: [
+          {
+            id: `p-1-1`,
+            label: `صحنه ۱ از ۱۰ · خیابان ویا دل کورسو`,
+            parts: [
+              { t: `text`, v: `È sabato pomeriggio e Dario incontra la sua amica Elena in Via del Corso. Domani sera c'è la ` },
+              { t: `vocab`, k: `festa di laurea` },
+              { t: `text`, v: ` di Sofia, e i due amici vanno in giro per ` },
+              { t: `vocab`, k: `negozi` },
+              { t: `text`, v: `. A Dario ` },
+              {
+                t: `select`,
+                id: `q1`,
+                options: [`serve`, `servono`, `serviamo`],
+                answer: `serve`,
+                explainFa: `فعل «servire» هم مثل «piacere» با اسم بعد از خودش مطابقت می‌کند. چون «una giacca elegante» مفرد است، فعل باید به صورت مفرد «serve» بیاید.`
+              },
+              { t: `text`, v: ` una giacca elegante. Elena sorride e dice: ` },
+              { t: `speaker`, v: `Elena` },
+              { t: `text`, v: `: "A me ` },
+              {
+                t: `input`,
+                id: `q2`,
+                cue: `فعل piacere`,
+                placeholder: `...`,
+                accept: [`piacciono`],
+                displayAnswer: `piacciono`,
+                explainFa: `فاعل جمله «le boutique» (جمع) است؛ بنابراین فعل piacere باید به شکل جمع یعنی «piacciono» صرف شود.`
+              },
+              { t: `text`, v: ` molto le ` },
+              { t: `vocab`, k: `boutique` },
+              { t: `text`, v: ` di questa via! E a te, Dario, che colori ` },
+              {
+                t: `select`,
+                id: `q3`,
+                options: [`ti piacciono`, `ti piace`, `mi piacciono`],
+                answer: `ti piacciono`,
+                explainFa: `النا خطاب به داریو («a te») می‌پرسد، پس ضمیر غیرمستقیم «ti» لازم است و چون «che colori» جمع است، از «piacciono» استفاده می‌کنیم.`
+              },
+              { t: `text`, v: `?"` }
+            ],
+            translationFa: `بعدازظهر شنبه است و داریو دوستش النا را در خیابان ویا دل کورسو می‌بیند. فردا شب جشن فارغ‌التحصیلی سوفیاست و این دو دوست به مغازه‌گردی می‌روند. داریو به یک کت شیک نیاز دارد. النا لبخند می‌زند و می‌گوید: «من از بوتیک‌های این خیابان خیلی خوشم می‌آید! و تو چطور داریو، چه رنگ‌هایی دوست داری؟»`
+          },
+          {
+            id: `p-1-2`,
+            label: `صحنه ۲ از ۱۰ · نگاه به ویترین`,
+            parts: [
+              { t: `text`, v: `Si fermano davanti alla ` },
+              { t: `vocab`, k: `vetrina` },
+              { t: `text`, v: `. Elena indica una ` },
+              { t: `vocab`, k: `camicia` },
+              { t: `text`, v: ` bianca ` },
+              {
+                t: `select`,
+                id: `q4`,
+                options: [`di cotone`, `con cotone`, `da cotone`],
+                answer: `di cotone`,
+                explainFa: `برای بیان جنس لباس و اشیا در زبان ایتالیایی همیشه از حرف اضافه «di» استفاده می‌کنیم: di cotone (نخی)، di seta (ابریشمی).`
+              },
+              { t: `text`, v: ` e un paio di ` },
+              { t: `vocab`, k: `pantaloni` },
+              { t: `text`, v: ` blu. Poi nota una ` },
+              { t: `vocab`, k: `giacca` },
+              { t: `text`, v: ` verde: "Guarda! A mia sorella Giulia ` },
+              {
+                t: `input`,
+                id: `q5`,
+                cue: `ضمیر برای a lei`,
+                placeholder: `...`,
+                accept: [`le`],
+                displayAnswer: `le`,
+                explainFa: `وقتی می‌خواهیم بگوییم «او (مؤنث) دوست دارد» یعنی معادل «a lei»، از ضمیر غیرمستقیم مفرد مؤنث «le» استفاده می‌کنیم.`
+              },
+              { t: `text`, v: ` piace tantissimo il verde!" Dario scuote la testa: "È bella, ma a me il verde non ` },
+              {
+                t: `select`,
+                id: `q6`,
+                options: [`mi sta`, `mi stanno`, `ti stai`],
+                answer: `mi sta`,
+                explainFa: `عبارت «stare bene a qualcuno» یعنی «به کسی آمدن». چون رنگ سبز (il verde) مفرد است، فعل به شکل «sta» و ضمیر «mi» (به من) می‌آید.`
+              },
+              { t: `text`, v: ` molto bene."` }
+            ],
+            translationFa: `روبه‌روی ویترین می‌ایستند. النا به یک پیراهن سفید نخی و یک شلوار آبی اشاره می‌کند. بعد یک کت سبز می‌بیند: «نگاه کن! خواهرم جولیا رنگ سبز را فوق‌العاده دوست دارد!» داریو سرش را تکان می‌دهد: «قشنگ است، ولی رنگ سبز اصلاً به من نمی‌آید.»`
+          }
+        ]
+      },
+      {
+        id: `cap-2`,
+        tagIt: `CAPITOLO 2 · QUESTO & QUELLO`,
+        titleFa: `فصل ۲: داخل بوتیک؛ این یا آن؟`,
+        titleIt: `Dentro la boutique: Questo o quello?`,
+        introFa: `تمرکز این فصل: صفت‌های اشاره نزدیک (questo) و دور (quel, quello, quell', quei, quegli, quelle) و طرح پارچه‌ها.`,
+        badgeTitle: `مسلط به Questo & Quello`,
+        paragraphs: [
+          {
+            id: `p-2-1`,
+            label: `صحنه ۳ از ۱۰ · گفت‌وگو با فروشنده`,
+            parts: [
+              { t: `text`, v: `Entrano nella boutique. La ` },
+              { t: `vocab`, k: `commessa` },
+              { t: `text`, v: `, signora Chiara, li saluta con gentilezza: ` },
+              { t: `speaker`, v: `Chiara` },
+              { t: `text`, v: `: "Buongiorno! Posso aiutarvi?" Dario indica un manichino vicino alla porta: "Sì, vorrei provare ` },
+              {
+                t: `select`,
+                id: `q7`,
+                options: [`quell'`, `quel`, `quello`],
+                answer: `quell'`,
+                explainFa: `اسم «abito» مفرد مذکر است و با حرف صدادار شروع می‌شود (l'abito)؛ پس صفت اشاره «quello» مثل حرف تعریف به شکل «quell'» خلاصه می‌شود.`
+              },
+              { t: `vocab`, k: `abito` },
+              { t: `text`, v: ` grigio, per favore." "Subito! E preferisce anche ` },
+              {
+                t: `input`,
+                id: `q8`,
+                cue: `جمع quello + pantaloni`,
+                placeholder: `...`,
+                accept: [`quei`],
+                displayAnswer: `quei`,
+                explainFa: `اسم «pantaloni» جمع مذکر است و با حرف بی‌صدای p شروع می‌شود (حرف تعریف: i pantaloni)؛ بنابراین شکل جمع صفت اشاره برابر با «quei» است.`
+              },
+              { t: `text`, v: ` pantaloni ` },
+              { t: `vocab`, k: `a quadri` },
+              { t: `text`, v: `?" Nel frattempo Elena prende una ` },
+              { t: `vocab`, k: `cravatta` },
+              { t: `text`, v: ` dal tavolo accanto a lei: "Dario, guarda ` },
+              {
+                t: `select`,
+                id: `q9`,
+                options: [`questa`, `questo`, `queste`],
+                answer: `questa`,
+                explainFa: `کراوات در ایتالیایی مفرد مؤنث است (la cravatta) و در دست النا یعنی نزدیک است؛ پس از «questa» استفاده می‌کنیم.`
+              },
+              { t: `text`, v: ` cravatta ` },
+              { t: `vocab`, k: `a righe` },
+              { t: `text`, v: `! È ` },
+              { t: `vocab`, k: `seta` },
+              { t: `text`, v: `!"` }
+            ],
+            translationFa: `وارد بوتیک می‌شوند. فروشنده، خانم کیارا، با مهربانی سلام می‌کند: «روز بخیر! کمکی از دستم برمی‌آید؟» داریو به مانکن نزدیک در اشاره می‌کند: «بله، لطفاً می‌خواهم آن کت‌وشلوار خاکستری را پرو کنم.» «حتماً! آیا آن شلوار چهارخانه را هم می‌پسندید؟» در همین حین النا از روی میز کنارش یک کراوات برمی‌دارد: «داریو، این کراوات راه‌راه را ببین! ابریشمی است!»`
+          },
+          {
+            id: `p-2-2`,
+            label: `صحنه ۴ از ۱۰ · چکمه‌ها و پلیور`,
+            parts: [
+              { t: `text`, v: `Chiara porta i capi e aggiunge: "Se cerca anche qualcosa di più caldo o delle scarpe, guardi ` },
+              {
+                t: `input`,
+                id: `q10`,
+                cue: `جمع quello + stivali`,
+                placeholder: `...`,
+                accept: [`quegli`],
+                displayAnswer: `quegli`,
+                explainFa: `اسم «stivali» با s + حرف بی‌صدای t شروع می‌شود و جمع مذکر است (gli stivali)؛ به همین دلیل مثل حرف تعریف «gli» شکل درست اشاره «quegli» است.`
+              },
+              { t: `vocab`, k: `stivali` },
+              { t: `text`, v: ` marroni sullo scaffale in alto. Oppure cosa ne pensa di ` },
+              {
+                t: `select`,
+                id: `q11`,
+                options: [`quel`, `quello`, `quell'`],
+                answer: `quel`,
+                explainFa: `اسم «maglione» مفرد مذکر است و با حرف بی‌صدای m آغاز می‌شود (il maglione)؛ بنابراین شکل درست صفت اشاره «quel» است.`
+              },
+              { t: `vocab`, k: `maglione` },
+              { t: `text`, v: ` beige ` },
+              { t: `vocab`, k: `lana` },
+              { t: `text`, v: `?" Dario risponde: "Grazie, prima provo la camicia e la giacca!"` }
+            ],
+            translationFa: `کیارا لباس‌ها را می‌آورد و اضافه می‌کند: «اگر دنبال لباس گرم‌تر یا کفش هم هستید، به آن چکمه‌های قهوه‌ای در قفسه بالا نگاه کنید. یا نظرتان درباره آن پلیور بژ پشمی چیست؟» داریو پاسخ می‌دهد: «ممنون، اول پیراهن و کت را امتحان می‌کنم!»`
+          }
+        ]
+      },
+      {
+        id: `cap-3`,
+        tagIt: `CAPITOLO 3 · MOLTO, TROPPO & TAGLIE`,
+        titleFa: `فصل ۳: در اتاق پرو؛ بیش از حد تنگ یا خیلی شیک؟`,
+        titleIt: `Nel camerino: troppo stretto o molto elegante?`,
+        introFa: `تمرکز این فصل: تفاوت قیدی و صفتی molto و troppo، سایز لباس (taglia) و بیان اندازه لباس.`,
+        badgeTitle: `دقیق در Molto & Troppo`,
+        paragraphs: [
+          {
+            id: `p-3-1`,
+            label: `صحنه ۵ از ۱۰ · داخل اتاق پرو`,
+            parts: [
+              { t: `text`, v: `Dario entra nel ` },
+              { t: `vocab`, k: `camerino` },
+              { t: `text`, v: `. Prima prova la camicia bianca, ma quando esce dice: "Peccato, è ` },
+              {
+                t: `select`,
+                id: `q12`,
+                options: [`troppo`, `troppa`, `molto`],
+                answer: `troppo`,
+                explainFa: `چون پیراهن آن‌قدر تنگ است که نمی‌شود راحت حرکت کرد (معنای منفی «بیش از حد»)، از «troppo» استفاده می‌کنیم. دقت کنید که «troppo» پیش از صفت قید است و صرف نمی‌شود (حتی برای stretta).`
+              },
+              { t: `text`, v: ` stretta sulle ` },
+              { t: `vocab`, k: `spalle` },
+              { t: `text`, v: `, non riesco a muovere le braccia!" Poi indossa la giacca grigia: questa invece gli sta ` },
+              {
+                t: `input`,
+                id: `q13`,
+                cue: `قید شدت مثبت (خیلی)`,
+                placeholder: `...`,
+                accept: [`molto`],
+                displayAnswer: `molto`,
+                explainFa: `برای بیان شدت مثبت («خیلی خوب به او می‌آید») از قید «molto» استفاده می‌کنیم. «troppo» فقط وقتی می‌آید که چیزی بیش از اندازه و مشکل‌ساز باشد.`
+              },
+              { t: `text`, v: ` bene! Il ` },
+              { t: `vocab`, k: `tessuto` },
+              { t: `text`, v: ` è morbido e leggero. Chiara chiede: "Che ` },
+              {
+                t: `select`,
+                id: `q14`,
+                options: [`taglia`, `numero`, `scarpa`],
+                answer: `taglia`,
+                explainFa: `در ایتالیایی برای سایز لباس همیشه از «taglia» استفاده می‌کنیم و «numero» مخصوص سایز کفش است.`
+              },
+              { t: `text`, v: ` porta di solito? Una 48 o una 50?"` }
+            ],
+            translationFa: `داریو وارد اتاق پرو می‌شود. اول پیراهن سفید را امتحان می‌کند، اما وقتی بیرون می‌آید می‌گوید: «حیف، روی شانه‌ها زیادی تنگ است، نمی‌توانم دست‌هایم را تکان بدهم!» بعد کت خاکستری را می‌پوشد: این یکی برعکس خیلی به او می‌آید! پارچه‌اش نرم و سبک است. کیارا می‌پرسد: «معمولاً چه سایزی می‌پوشید؟ ۴۸ یا ۵۰؟»`
+          },
+          {
+            id: `p-3-2`,
+            label: `صحنه ۶ از ۱۰ · نگاه به برچسب قیمت`,
+            parts: [
+              { t: `text`, v: `Dario controlla l'etichetta della giacca per vedere il ` },
+              { t: `vocab`, k: `prezzo` },
+              { t: `text`, v: `, apre gli occhi sorpreso e sussurra a Elena: "Costa davvero ` },
+              {
+                t: `input`,
+                id: `q15`,
+                cue: `بیش از حد (بعد از فعل)`,
+                placeholder: `...`,
+                accept: [`troppo`],
+                displayAnswer: `troppo`,
+                explainFa: `بعد از فعل «costare» برای بیان اینکه «بیش از حد گران است»، قید تغییرناپذیر «troppo» را به کار می‌بریم (costa troppo).`
+              },
+              { t: `text`, v: ` per me! 240 euro!" Elena guarda intorno e ride piano: "Hai ragione, in questa boutique ci sono ` },
+              {
+                t: `select`,
+                id: `q16`,
+                options: [`troppi`, `troppo`, `troppe`],
+                answer: `troppi`,
+                explainFa: `اینجا «troppo» پیش از اسم جمع مذکر «prezzi» قرار گرفته و نقش صفت دارد؛ پس باید با اسم جمع مذکر مطابقت کند و به شکل «troppi» درآید.`
+              },
+              { t: `text`, v: ` prezzi alti. Ringraziamo e usciamo!"` }
+            ],
+            translationFa: `داریو برچسب کت را برای دیدن قیمت چک می‌کند، با تعجب چشم‌هایش را باز می‌کند و در گوش النا زمزمه می‌کند: «برای من واقعاً زیادی گران است! ۲۴۰ یورو!» النا اطراف را نگاه می‌کند و آرام می‌خندد: «حق با توست، در این بوتیک قیمت‌های بالا بیش از حد زیاد است. تشکر کنیم و برویم بیرون!»`
+          }
+        ]
+      },
+      {
+        id: `cap-4`,
+        tagIt: `CAPITOLO 4 · IMPERATIVO INFORMALE (TU)`,
+        titleFa: `فصل ۴: توصیه‌های پرانرژی النا (امر غیررسمی)`,
+        titleIt: `I consigli di Elena`,
+        introFa: `تمرکز این فصل: وجه امری دوم شخص مفرد (tu) در افعال باقاعده و بی‌قاعده، امر منفی (non + مصدر) و چسبیدن ضمیر به انتهای فعل.`,
+        badgeTitle: `کارگردانِ امر (Imperativo)`,
+        paragraphs: [
+          {
+            id: `p-4-1`,
+            label: `صحنه ۷ از ۱۰ · مغازه حراجی دنج`,
+            parts: [
+              { t: `text`, v: `Pochi passi più avanti trovano un negozio accogliente con un cartello enorme: ` },
+              { t: `vocab`, k: `saldi` },
+              { t: `text`, v: ` del 30%! ` },
+              { t: `speaker`, v: `Elena` },
+              { t: `text`, v: `: "Dai, ` },
+              {
+                t: `input`,
+                id: `q17`,
+                cue: `فعل entrare (امر tu)`,
+                placeholder: `...`,
+                accept: [`entra`],
+                displayAnswer: `entra`,
+                explainFa: `فعل باقاعده گروه اول (-are) در وجه امری برای «tu» به «-a» ختم می‌شود: entrare ← entra!`
+              },
+              { t: `text`, v: ` qui dentro!" Appena entrano, Elena indica una giacca blu ` },
+              { t: `vocab`, k: `lino` },
+              { t: `text`, v: `: "` },
+              {
+                t: `select`,
+                id: `q18`,
+                options: [`Guarda`, `Guardi`, `Guardare`],
+                answer: `Guarda`,
+                explainFa: `النا با دوستش داریو خودمونی صحبت می‌کند (tu)؛ پس امر فعل guardare می‌شود «Guarda!». (Guardi برای حالت رسمی Lei است.)`
+              },
+              { t: `text`, v: ` questa giacca blu! È fresca ed elegante. Forza, prendi la taglia 50 e ` },
+              {
+                t: `input`,
+                id: `q19`,
+                cue: `فعل andare (امر tu)`,
+                placeholder: `...`,
+                accept: [`vai`, `va'`, `va`],
+                displayAnswer: `vai (یا va')`,
+                explainFa: `فعل «andare» در امر «tu» بی‌قاعده است و دو صورت رایج دارد: «vai» یا شکل کوتاه «va'». هر دو کاملاً درست هستند!`
+              },
+              { t: `text`, v: ` subito in camerino!"` }
+            ],
+            translationFa: `چند قدم جلوتر یک مغازه دنج با تابلوی بزرگ «۳۰٪ حراج فصلی!» پیدا می‌کنند. النا می‌گوید: «یالا، بیا تو اینجا!» به محض ورود، النا به یک کت آبی لنین اشاره می‌کند: «این کت آبی را ببین! خنک و شیک است. زود باش، سایز ۵۰ را بردار و فوراً برو اتاق پرو!»`
+          },
+          {
+            id: `p-4-2`,
+            label: `صحنه ۸ از ۱۰ · انتخاب نهایی لباس`,
+            parts: [
+              { t: `text`, v: `Quando Dario esce dal camerino con la giacca blu e i jeans scuri, Elena batte le mani: "Stai benissimo! ` },
+              {
+                t: `select`,
+                id: `q20`,
+                options: [`Non comprare`, `Non compri`, `Non compra`],
+                answer: `Non comprare`,
+                explainFa: `یک قانون طلایی: امر منفی برای دوم شخص مفرد (tu) همیشه با «non + مصدر فعل» ساخته می‌شود! بنابراین «نخر!» می‌شود «Non comprare!».`
+              },
+              { t: `text`, v: ` quella giacca ` },
+              { t: `vocab`, k: `costosa` },
+              { t: `text`, v: ` di prima! E ` },
+              {
+                t: `input`,
+                id: `q21`,
+                cue: `فعل dire (امر tu)`,
+                placeholder: `...`,
+                accept: [`di'`, `di`],
+                displayAnswer: `di'`,
+                explainFa: `امر دوم شخص مفرد فعل «dire» (بگو!) بی‌قاعده و تک‌هجایی است: «di'» (با آپاستروف).`
+              },
+              { t: `text`, v: ` la verità: ti senti comodo?" Dario sorride: "Sì, è perfetta!" Elena prende una ` },
+              { t: `vocab`, k: `cintura` },
+              { t: `text`, v: ` ` },
+              { t: `vocab`, k: `pelle` },
+              { t: `text`, v: `: "` },
+              {
+                t: `select`,
+                id: `q22`,
+                options: [`Provala`, `Provalo`, `Provale`],
+                answer: `Provala`,
+                explainFa: `ضمیر مفعولی به انتهای فعل امری «tu» می‌چسبد. چون «una cintura» مفرد مؤنث است، ضمیر «la» به «prova» می‌چسبد: «Provala!» (امتحانش کن!).`
+              },
+              { t: `text`, v: ` con i jeans!"` }
+            ],
+            translationFa: `وقتی داریو با کت آبی و شلوار جین تیره از اتاق پرو بیرون می‌آید، النا دست می‌زند: «خیلی عالی بهت می‌آید! آن کت گران قبلی را نخر! و راستش را بگو: توش احساس راحتی می‌کنی؟» داریو لبخند می‌زند: «بله، عالی است!» النا یک کمربند چرمی برمی‌دارد: «این را هم با جین امتحان کن!»`
+          }
+        ]
+      },
+      {
+        id: `cap-5`,
+        tagIt: `CAPITOLO 5 · COMPARATIVI & ALLA CASSA`,
+        titleFa: `فصل ۵: کفش‌ها، مقایسه‌ها و سر صندوق!`,
+        titleIt: `Scarpe, confronti e alla cassa!`,
+        introFa: `تمرکز این فصل: ساختارهای مقایسه‌ای (più ... di / che، برابری come، صفت بی‌قاعده migliore) و عبارت‌های پرداخت در صندوق.`,
+        badgeTitle: `قهرمان مقایسه‌ها`,
+        paragraphs: [
+          {
+            id: `p-5-1`,
+            label: `صحنه ۹ از ۱۰ · مقایسه کفش‌ها در کفاشی`,
+            parts: [
+              { t: `text`, v: `Prima di tornare a casa passano da "Calzature Roma". Il commesso Marco mostra due ` },
+              { t: `vocab`, k: `paia` },
+              { t: `text`, v: ` di scarpe: ` },
+              { t: `speaker`, v: `Marco` },
+              { t: `text`, v: `: "Questo modello nero è ` },
+              {
+                t: `select`,
+                id: `q23`,
+                options: [`più elegante di`, `più elegante che`, `elegante più di`],
+                answer: `più elegante di`,
+                explainFa: `وقتی دو اسم یا دو ضمیر را با هم مقایسه می‌کنیم (این مدل مشکی با آن مدل قهوه‌ای)، از «più + صفت + di» استفاده می‌کنیم.`
+              },
+              { t: `text`, v: ` quello marrone." Dario le prova entrambe e commenta: "Il paio marrone però è più comodo ` },
+              {
+                t: `input`,
+                id: `q24`,
+                cue: `کلمه ربط مقایسه دو صفت`,
+                placeholder: `...`,
+                accept: [`che`],
+                displayAnswer: `che`,
+                explainFa: `وقتی دو صفت را برای یک چیز با هم مقایسه می‌کنیم («بیشتر راحت است تا شیک» = comodo vs elegante)، به جای di از «che» استفاده می‌کنیم!`
+              },
+              { t: `text`, v: ` elegante." Elena osserva con attenzione: "Secondo me le scarpe nere sono ` },
+              {
+                t: `select`,
+                id: `q25`,
+                options: [`migliori`, `più migliori`, `meglio`],
+                answer: `migliori`,
+                explainFa: `صفت «migliore» (جمع: migliori) خودش به معنای «بهتر» است و هرگز قبل از آن «più» نمی‌آید! همچنین «meglio» قید است، اما اینجا برای اسم جمع «le scarpe» به صفت «migliori» نیاز داریم.`
+              },
+              { t: `text`, v: ` per una festa di laurea."` }
+            ],
+            translationFa: `پیش از برگشتن به خانه سری به کفش‌فروشی «کالتزاتوره روما» می‌زنند. فروشنده مارکو دو جفت کفش نشان می‌دهد: «این مدل مشکی شیک‌تر از آن قهوه‌ای است.» داریو هر دو را امتحان می‌کند و نظر می‌دهد: «اما جفت قهوه‌ای راحت‌تر است تا شیک.» النا با دقت نگاه می‌کند: «به نظر من کفش‌های مشکی برای جشن فارغ‌التحصیلی بهترند.»`
+          },
+          {
+            id: `p-5-2`,
+            label: `صحنه ۱۰ از ۱۰ · پرداخت با کارت و پایان خرید`,
+            parts: [
+              { t: `text`, v: `Dario è convinto! Alla fine spende molto meno che nella prima boutique: "Questa giacca è bella ` },
+              {
+                t: `select`,
+                id: `q26`,
+                options: [`come`, `di`, `che`],
+                answer: `come`,
+                explainFa: `برای بیان برابری («به زیباییِ آن یکی») از ساختار «(così) + صفت + come» استفاده می‌کنیم.`
+              },
+              { t: `text`, v: ` quella di prima, ma costa la ` },
+              { t: `vocab`, k: `metà` },
+              { t: `text`, v: `!" Alla ` },
+              { t: `vocab`, k: `cassa` },
+              { t: `text`, v: ` Marco chiede: "Come paga, ` },
+              { t: `vocab`, k: `contanti` },
+              { t: `text`, v: ` o con la carta?" Dario sorride e ` },
+              {
+                t: `input`,
+                id: `q27`,
+                cue: `ضمیر غیرمستقیم برای a lui`,
+                placeholder: `...`,
+                accept: [`gli`],
+                displayAnswer: `gli`,
+                explainFa: `به معنای «به او (مارکو/مذکر) کارت را می‌دهد»: ضمیر غیرمستقیم مفرد مذکر برابر با «gli» است.`
+              },
+              { t: `text`, v: ` dà la carta. Marco gli consegna il sacchetto: "Ecco ` },
+              {
+                t: `select`,
+                id: `q28`,
+                options: [`lo scontrino`, `la taglia`, `il camerino`],
+                answer: `lo scontrino`,
+                explainFa: `هنگام تحویل خرید در صندوق، فروشنده رسید خرید یعنی «lo scontrino» را به مشتری می‌دهد.`
+              },
+              { t: `text`, v: ` e buon divertimento domani sera!"` }
+            ],
+            translationFa: `داریو قانع شده است! در نهایت خیلی کمتر از بوتیک اول خرج می‌کند: «این کت به زیبایی کت قبلی است، اما نصف قیمت دارد!» سر صندوق مارکو می‌پرسد: «چطور پرداخت می‌کنید، نقدی یا با کارت؟» داریو لبخند می‌زند و کارت را به او می‌دهد. مارکو کیسه خرید را تحویل می‌دهد: «بفرمایید رسید و فردا شب حسابی خوش بگذرد!»`
+          }
+        ]
+      }
+    ];
+
+    /* Runtime state */
+    let appState = {
+      answers: {},       // { qId: { value, isCorrectFirstTry, isSolved, attempts, recovered } }
+      score: 0,
+      streak: 0,
+      bestStreak: 0,
+      translationsOpen: {}
+    };
+
+    const TOTAL_QUESTIONS = 28;
+    const QUESTIONS_MAP = {};
+    let currentSpeakId = null;
+    let isSlowSpeech = false;
+    let currentVocabKey = null;
+
+    function buildQuestionsMap() {
+      CHAPTERS.forEach((chap) => {
+        chap.paragraphs.forEach((p) => {
+          p.parts.forEach((part, idx) => {
+            if (part.t === `select` || part.t === `input`) {
+              QUESTIONS_MAP[part.id] = {
+                ...part,
+                chapterId: chap.id,
+                paragraphId: p.id,
+                sentenceContext: extractSentenceAround(p.parts, idx)
+              };
+            }
+          });
+        });
+      });
+    }
+
+    function extractSentenceAround(parts, targetIdx) {
+      let out = ``;
+      parts.forEach((part, idx) => {
+        if (part.t === `text` || part.t === `speaker`) {
+          out += part.v;
+        } else if (part.t === `vocab`) {
+          const entry = VOCAB_DATA[part.k];
+          out += entry ? part.k : ``;
+        } else if (idx === targetIdx) {
+          out += ` [ ____ ] `;
+        } else if (part.t === `select`) {
+          out += ` ${part.answer} `;
+        } else if (part.t === `input`) {
+          out += ` ${part.displayAnswer} `;
+        }
+      });
+      return out.trim();
+    }
+
+    function normalizeItalianInput(str) {
+      return String(str || ``)
+        .trim()
+        .toLowerCase()
+        .replace(/[’‘`]/g, `'`)
+        .replace(/\s+/g, ` `);
+    }
+
+    function escapeHtml(str) {
+      return String(str || ``)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function renderAllChapters() {
+      const root = document.getElementById(`story-root`);
+      if (!root) return;
+
+      let html = ``;
+      CHAPTERS.forEach((chap) => {
+        html += `<section class="chapter-section" id="${chap.id}">`;
+        html += `<div class="chapter-header">`;
+        html += `<span class="chapter-tag-it">${chap.tagIt}</span>`;
+        html += `<h2 class="chapter-title">${chap.titleFa}</h2>`;
+        html += `<span class="chapter-title-it">${chap.titleIt}</span>`;
+        html += `<p class="chapter-intro">${chap.introFa}</p>`;
+        html += `</div>`;
+
+        chap.paragraphs.forEach((p) => {
+          html += renderParagraphCard(p);
+        });
+
+        html += `</section>`;
+      });
+
+      root.innerHTML = html;
+      refreshLucideIcons();
+    }
+
+    function renderParagraphCard(p) {
+      const isTransOpen = Boolean(appState.translationsOpen[p.id]);
+      let proseHtml = ``;
+      p.parts.forEach((part) => {
+        if (part.t === `text`) {
+          proseHtml += escapeHtml(part.v);
+        } else if (part.t === `speaker`) {
+          proseHtml += `<span class="speaker-name">${escapeHtml(part.v)}</span>`;
+        } else if (part.t === `vocab`) {
+          const safeKey = escapeHtml(part.k);
+          proseHtml += `<button type="button" class="vocab-word" data-vocab="${safeKey}" onclick="openVocabModal('${safeKey}')">${safeKey}</button>`;
+        } else if (part.t === `select`) {
+          const saved = appState.answers[part.id];
+          let cls = `inline-select`;
+          if (saved) {
+            cls += saved.isSolved ? ` is-correct` : ` is-wrong`;
+          }
+          proseHtml += `<select id="${part.id}" class="${cls}" aria-label="انتخاب گزینه ایتالیایی" onchange="handleSelectAnswer('${part.id}', this.value)">`;
+          proseHtml += `<option value="">scegli...</option>`;
+          part.options.forEach((opt) => {
+            const selectedAttr = saved && saved.value === opt ? ` selected` : ``;
+            proseHtml += `<option value="${escapeHtml(opt)}"${selectedAttr}>${escapeHtml(opt)}</option>`;
+          });
+          proseHtml += `</select>`;
+        } else if (part.t === `input`) {
+          const saved = appState.answers[part.id];
+          let cls = `inline-input`;
+          let valAttr = ``;
+          if (saved) {
+            cls += saved.isSolved ? ` is-correct` : ` is-wrong`;
+            valAttr = ` value="${escapeHtml(saved.value)}"`;
+          }
+          proseHtml += `<span class="cloze-wrap">`;
+          proseHtml += `<label class="cloze-cue" for="${part.id}">${escapeHtml(part.cue)}</label>`;
+          proseHtml += `<span class="cloze-input-row">`;
+          proseHtml += `<input type="text" id="${part.id}" class="${cls}"${valAttr} autocomplete="off" autocapitalize="none" spellcheck="false" onkeydown="handleInputKey(event, '${part.id}')">`;
+          proseHtml += `<button type="button" class="btn-check-inline" id="btn-${part.id}" onclick="handleInputAnswer('${part.id}')" aria-label="بررسی پاسخ">✓</button>`;
+          proseHtml += `</span></span>`;
+        }
+      });
+
+      const slowCls = isSlowSpeech ? ` is-slow` : ``;
+      const slowTxt = isSlowSpeech ? `0.8×` : `1.0×`;
+
+      return `
+        <article class="story-card" id="card-${p.id}">
+          <div class="story-card-top">
+            <span class="scene-badge">${p.label}</span>
+            <span class="badge-emerald" id="card-status-${p.id}">در حال مطالعه</span>
+          </div>
+          <p class="story-prose" dir="ltr" lang="it">${proseHtml}</p>
+          <div class="story-actions">
+            <div class="audio-group">
+              <button type="button" class="btn-audio" id="audio-btn-${p.id}" onclick="toggleSpeakParagraph('${p.id}')">
+                <i data-lucide="volume-2" width="16" height="16" aria-hidden="true"></i>
+                <span id="audio-label-${p.id}">پخش صوت ایتالیایی</span>
+              </button>
+              <button type="button" class="btn-speed${slowCls}" onclick="toggleSpeechSpeed()" title="تغییر سرعت پخش" aria-label="تغییر سرعت پخش صوت">${slowTxt}</button>
+            </div>
+            <button type="button" class="btn-flag" id="flag-btn-${p.id}" aria-expanded="${isTransOpen ? `true` : `false`}" aria-controls="trans-${p.id}" aria-label="نمایش یا پنهان کردن ترجمه فارسی" title="ترجمه فارسی" onclick="toggleTranslation('${p.id}')">🇮🇷</button>
+          </div>
+          <div class="translation-box" id="trans-${p.id}"${isTransOpen ? `` : ` hidden`}>
+            <span class="translation-label">ترجمه فارسی این بخش:</span>
+            ${escapeHtml(p.translationFa)}
+          </div>
+          <div class="feedback-tray" id="fb-${p.id}"></div>
+        </article>
+      `;
+    }
+
+    function handleSelectAnswer(qId, selectedVal) {
+      if (!selectedVal) return;
+      const q = QUESTIONS_MAP[qId];
+      if (!q) return;
+      const isRight = selectedVal === q.answer;
+      recordAttempt(qId, selectedVal, isRight);
+    }
+
+    function handleInputKey(ev, qId) {
+      if (ev.key === `Enter`) {
+        ev.preventDefault();
+        handleInputAnswer(qId);
+      }
+    }
+
+    function handleInputAnswer(qId) {
+      const inp = document.getElementById(qId);
+      if (!inp) return;
+      const rawVal = inp.value;
+      if (!rawVal.trim()) {
+        inp.focus();
+        return;
+      }
+      const q = QUESTIONS_MAP[qId];
+      if (!q) return;
+      const norm = normalizeItalianInput(rawVal);
+      const isRight = q.accept.some((acc) => normalizeItalianInput(acc) === norm);
+      recordAttempt(qId, rawVal.trim(), isRight);
+    }
+
+    function recordAttempt(qId, userValue, isRight) {
+      const prev = appState.answers[qId];
+      if (!prev) {
+        appState.answers[qId] = {
+          value: userValue,
+          isCorrectFirstTry: isRight,
+          isSolved: isRight,
+          attempts: 1,
+          recovered: false
+        };
+        if (isRight) {
+          appState.score += 10;
+          appState.streak += 1;
+          if (appState.streak > appState.bestStreak) appState.bestStreak = appState.streak;
+        } else {
+          appState.streak = 0;
+        }
+      } else {
+        prev.value = userValue;
+        prev.attempts += 1;
+        if (isRight && !prev.isSolved) {
+          prev.isSolved = true;
+          if (!prev.isCorrectFirstTry) {
+            prev.recovered = true;
+            appState.score += 5;
+          }
+          appState.streak += 1;
+          if (appState.streak > appState.bestStreak) appState.bestStreak = appState.streak;
+        } else if (!isRight && !prev.isSolved) {
+          appState.streak = 0;
+        }
+      }
+
+      syncQuestionUI(qId);
+      renderFeedbackTray(QUESTIONS_MAP[qId].paragraphId);
+      updateDashboardAndSummary();
+      saveStateSafe();
+    }
+
+    function syncQuestionUI(qId) {
+      const el = document.getElementById(qId);
+      const rec = appState.answers[qId];
+      if (!el || !rec) return;
+      el.classList.remove(`is-correct`, `is-wrong`);
+      el.classList.add(rec.isSolved ? `is-correct` : `is-wrong`);
+      if (el.tagName === `SELECT`) {
+        el.value = rec.value;
+      } else {
+        el.value = rec.value;
+      }
+    }
+
+    function renderFeedbackTray(paragraphId) {
+      const chap = CHAPTERS.find((c) => c.paragraphs.some((p) => p.id === paragraphId));
+      if (!chap) return;
+      const p = chap.paragraphs.find((item) => item.id === paragraphId);
+      if (!p) return;
+
+      const tray = document.getElementById(`fb-${paragraphId}`);
+      const statusBadge = document.getElementById(`card-status-${paragraphId}`);
+      if (!tray) return;
+
+      let html = ``;
+      let totalInCard = 0;
+      let solvedInCard = 0;
+
+      p.parts.forEach((part) => {
+        if (part.t === `select` || part.t === `input`) {
+          totalInCard += 1;
+          const rec = appState.answers[part.id];
+          if (!rec) return;
+          if (rec.isSolved) solvedInCard += 1;
+          const correctDisplay = part.t === `select` ? part.answer : part.displayAnswer;
+
+          if (rec.isSolved) {
+            html += `<div class="fb-item is-correct">`;
+            html += `<div class="fb-head"><span>✓ آفرین! پاسخ درست:</span><span class="fb-answer-pill">${escapeHtml(correctDisplay)}</span></div>`;
+            html += `<div>${escapeHtml(part.explainFa)}</div>`;
+            html += `</div>`;
+          } else {
+            html += `<div class="fb-item is-wrong">`;
+            html += `<div class="fb-head"><span>✕ پاسخ صحیح:</span><span class="fb-answer-pill">${escapeHtml(correctDisplay)}</span></div>`;
+            html += `<div>${escapeHtml(part.explainFa)}</div>`;
+            html += `</div>`;
+          }
+        }
+      });
+
+      tray.innerHTML = html;
+      if (statusBadge) {
+        if (solvedInCard === totalInCard && totalInCard > 0) {
+          statusBadge.textContent = `تکمیل شد (${solvedInCard}/${totalInCard})`;
+        } else {
+          statusBadge.textContent = `${solvedInCard}/${totalInCard} حل‌شده`;
+        }
+      }
+    }
+
+    function renderAllFeedbackTrays() {
+      CHAPTERS.forEach((chap) => {
+        chap.paragraphs.forEach((p) => {
+          p.parts.forEach((part) => {
+            if ((part.t === `select` || part.t === `input`) && appState.answers[part.id]) {
+              syncQuestionUI(part.id);
+            }
+          });
+          renderFeedbackTray(p.id);
+        });
+      });
+    }
+
+    function updateDashboardAndSummary() {
+      const attemptedKeys = Object.keys(appState.answers);
+      const solvedCount = attemptedKeys.filter((k) => appState.answers[k].isSolved).length;
+      const firstTryCorrect = attemptedKeys.filter((k) => appState.answers[k].isCorrectFirstTry).length;
+      const accuracy = attemptedKeys.length > 0 ? Math.round((firstTryCorrect / attemptedKeys.length) * 100) : 100;
+
+      const scoreEl = document.getElementById(`hud-score`);
+      const accEl = document.getElementById(`hud-accuracy`);
+      const accSubEl = document.getElementById(`hud-accuracy-sub`);
+      const progEl = document.getElementById(`hud-progress`);
+      const progSubEl = document.getElementById(`hud-progress-sub`);
+      const streakEl = document.getElementById(`hud-streak`);
+      const bestStreakEl = document.getElementById(`hud-best-streak`);
+      const barEl = document.getElementById(`main-progress-bar`);
+      const fillEl = document.getElementById(`main-progress-fill`);
+      const statusBadge = document.getElementById(`nav-status-badge`);
+
+      if (scoreEl) scoreEl.textContent = String(appState.score);
+      if (accEl) accEl.textContent = `${accuracy}%`;
+      if (accSubEl) {
+        accSubEl.textContent = attemptedKeys.length === 0 ? `هنوز پاسخی ثبت نشده` : `${firstTryCorrect} از ${attemptedKeys.length} بار اول`;
+      }
+      if (progEl) progEl.textContent = `${attemptedKeys.length}/${TOTAL_QUESTIONS}`;
+      if (progSubEl) progSubEl.textContent = `${solvedCount} مورد کاملاً صحیح`;
+      if (streakEl) streakEl.textContent = String(appState.streak);
+      if (bestStreakEl) bestStreakEl.textContent = `رکورد: ${appState.bestStreak}`;
+
+      const pct = Math.round((attemptedKeys.length / TOTAL_QUESTIONS) * 100);
+      if (barEl) barEl.setAttribute(`aria-valuenow`, String(attemptedKeys.length));
+      if (fillEl) fillEl.style.width = `${pct}%`;
+
+      if (statusBadge) {
+        if (attemptedKeys.length === 0) statusBadge.textContent = `شروع ماجراجویی در رم`;
+        else if (attemptedKeys.length < TOTAL_QUESTIONS) statusBadge.textContent = `${pct}% داستان طی شده`;
+        else statusBadge.textContent = `داستان به پایان رسید!`;
+      }
+
+      renderChapterPills();
+      renderMedalsAndBadges(attemptedKeys.length, solvedCount, accuracy);
+      renderRecoveryLab();
+    }
+
+    function renderChapterPills() {
+      const container = document.getElementById(`chapter-pills`);
+      if (!container) return;
+      let html = ``;
+      CHAPTERS.forEach((chap, idx) => {
+        let total = 0;
+        let solved = 0;
+        chap.paragraphs.forEach((p) => {
+          p.parts.forEach((part) => {
+            if (part.t === `select` || part.t === `input`) {
+              total += 1;
+              if (appState.answers[part.id] && appState.answers[part.id].isSolved) solved += 1;
+            }
+          });
+        });
+        const isDone = solved === total && total > 0;
+        html += `<a class="chapter-pill${isDone ? ` is-done` : ``}" href="#${chap.id}">`;
+        html += `<span>فصل ${idx + 1}</span>`;
+        html += `<span class="pill-count">${solved}/${total}</span>`;
+        html += `</a>`;
+      });
+      container.innerHTML = html;
+    }
+
+    function renderMedalsAndBadges(attemptedCount, solvedCount, accuracy) {
+      const bronze = document.getElementById(`medal-bronze`);
+      const silver = document.getElementById(`medal-silver`);
+      const gold = document.getElementById(`medal-gold`);
+
+      const allAttempted = attemptedCount === TOTAL_QUESTIONS;
+      const allSolved = solvedCount === TOTAL_QUESTIONS;
+
+      if (bronze) bronze.classList.toggle(`is-unlocked`, allAttempted);
+      if (silver) silver.classList.toggle(`is-unlocked`, allAttempted && (accuracy >= 65 || allSolved));
+      if (gold) gold.classList.toggle(`is-unlocked`, allAttempted && accuracy >= 85);
+
+      const badgesRow = document.getElementById(`badges-row`);
+      if (!badgesRow) return;
+      let badgesHtml = ``;
+      CHAPTERS.forEach((chap) => {
+        let total = 0;
+        let solved = 0;
+        chap.paragraphs.forEach((p) => {
+          p.parts.forEach((part) => {
+            if (part.t === `select` || part.t === `input`) {
+              total += 1;
+              if (appState.answers[part.id] && appState.answers[part.id].isSolved) solved += 1;
+            }
+          });
+        });
+        const earned = solved === total && total > 0;
+        badgesHtml += `<span class="topic-badge${earned ? ` is-earned` : ``}">${earned ? `✓` : `○`} ${chap.badgeTitle}</span>`;
+      });
+
+      const recoveredAny = Object.keys(appState.answers).some((k) => appState.answers[k].recovered);
+      badgesHtml += `<span class="topic-badge${recoveredAny ? ` is-earned` : ``}">${recoveredAny ? `✓` : `○`} پشتکارِ بی‌توقف (جبران اشتباه)</span>`;
+      badgesRow.innerHTML = badgesHtml;
+    }
+
+    function renderRecoveryLab() {
+      const listEl = document.getElementById(`recovery-list`);
+      const counterEl = document.getElementById(`recovery-counter`);
+      if (!listEl || !counterEl) return;
+
+      const mistakes = Object.keys(appState.answers).filter((k) => !appState.answers[k].isCorrectFirstTry);
+      const pending = mistakes.filter((k) => !appState.answers[k].isSolved);
+      counterEl.textContent = `${pending.length} مورد نیازمند مرور`;
+
+      if (mistakes.length === 0) {
+        listEl.innerHTML = `<p style="margin: 0; color: var(--on-surface-variant); font-size: 0.94rem;">تا اینجا هیچ خطایی ثبت نشده است! اگر جایی اشتباه کنید، دقیقاً همین‌جا برای تمرین مجدد بدون جریمه ظاهر می‌شود.</p>`;
+        return;
+      }
+
+      let html = `<div style="display: grid; gap: var(--space-md);">`;
+      mistakes.forEach((qId) => {
+        const q = QUESTIONS_MAP[qId];
+        const rec = appState.answers[qId];
+        if (!q || !rec) return;
+        const isDone = rec.isSolved;
+        const correctDisp = q.t === `select` ? q.answer : q.displayAnswer;
+
+        html += `<div class="recovery-item${isDone ? ` is-recovered` : ``}">`;
+        html += `<p class="recovery-sentence">${escapeHtml(q.sentenceContext)}</p>`;
+        html += `<div style="font-size: 0.9rem;"><strong>نکته گرامری:</strong> ${escapeHtml(q.explainFa)}</div>`;
+
+        if (isDone) {
+          html += `<div class="fb-head"><span class="badge-emerald">✓ جبران شد! (+5 امتیاز)</span><span class="fb-answer-pill">${escapeHtml(correctDisp)}</span></div>`;
+        } else {
+          html += `<div class="recovery-controls">`;
+          if (q.t === `select`) {
+            html += `<label for="rec-${qId}" style="font-size: 0.85rem; font-weight: 700;">انتخاب مجدد:</label>`;
+            html += `<select id="rec-${qId}" class="inline-select" onchange="handleRecoverySelect('${qId}', this.value)">`;
+            html += `<option value="">scegli...</option>`;
+            q.options.forEach((opt) => {
+              html += `<option value="${escapeHtml(opt)}">${escapeHtml(opt)}</option>`;
+            });
+            html += `</select>`;
+          } else {
+            html += `<label for="rec-${qId}" style="font-size: 0.85rem; font-weight: 700;">نوشتن پاسخ صحیح (${escapeHtml(q.cue)}):</label>`;
+            html += `<input type="text" id="rec-${qId}" class="inline-input" autocomplete="off" autocapitalize="none" onkeydown="handleRecoveryKey(event, '${qId}')">`;
+            html += `<button type="button" class="btn-primary" onclick="handleRecoveryInput('${qId}')">ثبت و جبران</button>`;
+          }
+          html += `</div>`;
+        }
+        html += `</div>`;
+      });
+      html += `</div>`;
+      listEl.innerHTML = html;
+    }
+
+    function handleRecoverySelect(qId, val) {
+      if (!val) return;
+      const q = QUESTIONS_MAP[qId];
+      if (!q) return;
+      if (val === q.answer) {
+        recordAttempt(qId, val, true);
+      } else {
+        const sel = document.getElementById(`rec-${qId}`);
+        if (sel) sel.classList.add(`is-wrong`);
+      }
+    }
+
+    function handleRecoveryKey(ev, qId) {
+      if (ev.key === `Enter`) {
+        ev.preventDefault();
+        handleRecoveryInput(qId);
+      }
+    }
+
+    function handleRecoveryInput(qId) {
+      const inp = document.getElementById(`rec-${qId}`);
+      if (!inp) return;
+      const q = QUESTIONS_MAP[qId];
+      if (!q) return;
+      const norm = normalizeItalianInput(inp.value);
+      const isRight = q.accept.some((acc) => normalizeItalianInput(acc) === norm);
+      if (isRight) {
+        recordAttempt(qId, inp.value.trim(), true);
+      } else {
+        inp.classList.add(`is-wrong`);
+      }
+    }
+
+    /* Translation Toggle */
+    function toggleTranslation(paragraphId) {
+      const box = document.getElementById(`trans-${paragraphId}`);
+      const btn = document.getElementById(`flag-btn-${paragraphId}`);
+      if (!box || !btn) return;
+      const willOpen = box.hasAttribute(`hidden`);
+      if (willOpen) {
+        box.removeAttribute(`hidden`);
+        btn.setAttribute(`aria-expanded`, `true`);
+        appState.translationsOpen[paragraphId] = true;
+      } else {
+        box.setAttribute(`hidden`, ``);
+        btn.setAttribute(`aria-expanded`, `false`);
+        delete appState.translationsOpen[paragraphId];
+      }
+      saveStateSafe();
+    }
+
+    /* Vocabulary Modal */
+    function openVocabModal(vocabKey) {
+      const entry = VOCAB_DATA[vocabKey];
+      const backdrop = document.getElementById(`vocab-backdrop`);
+      if (!entry || !backdrop) return;
+      currentVocabKey = vocabKey;
+
+      const termEl = document.getElementById(`vocab-modal-term`);
+      const posEl = document.getElementById(`vocab-modal-pos`);
+      const faEl = document.getElementById(`vocab-modal-fa`);
+      const synEl = document.getElementById(`vocab-modal-syn`);
+      const exEl = document.getElementById(`vocab-modal-ex`);
+
+      if (termEl) termEl.textContent = entry.term;
+      if (posEl) posEl.textContent = entry.pos;
+      if (faEl) faEl.textContent = entry.fa;
+      if (synEl) synEl.textContent = entry.syn;
+      if (exEl) exEl.textContent = entry.ex;
+
+      backdrop.removeAttribute(`hidden`);
+      const speakBtn = document.getElementById(`vocab-speak-btn`);
+      if (speakBtn) speakBtn.focus();
+    }
+
+    function closeVocabModal() {
+      const backdrop = document.getElementById(`vocab-backdrop`);
+      if (backdrop) backdrop.setAttribute(`hidden`, ``);
+      currentVocabKey = null;
+    }
+
+    function closeVocabOnBackdrop(ev) {
+      if (ev.target && ev.target.id === `vocab-backdrop`) {
+        closeVocabModal();
+      }
+    }
+
+    function speakVocabWord() {
+      if (!currentVocabKey || !VOCAB_DATA[currentVocabKey]) return;
+      speakItalianText(VOCAB_DATA[currentVocabKey].term, null);
+    }
+
+    /* Italian Text-to-Speech */
+    function buildParagraphSpeechText(paragraphId) {
+      const chap = CHAPTERS.find((c) => c.paragraphs.some((p) => p.id === paragraphId));
+      if (!chap) return ``;
+      const p = chap.paragraphs.find((item) => item.id === paragraphId);
+      if (!p) return ``;
+
+      let speech = ``;
+      p.parts.forEach((part) => {
+        if (part.t === `text` || part.t === `speaker`) {
+          speech += part.v;
+        } else if (part.t === `vocab`) {
+          speech += part.k;
+        } else if (part.t === `select` || part.t === `input`) {
+          const rec = appState.answers[part.id];
+          if (rec && rec.isSolved) {
+            speech += part.t === `select` ? part.answer : part.accept[0];
+          } else {
+            speech += ` ... `;
+          }
+        }
+      });
+      return speech.replace(/\s+/g, ` `).trim();
+    }
+
+    function pickItalianVoice() {
+      if (!(`speechSynthesis` in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      return voices.find((v) => v.lang && v.lang.toLowerCase().startsWith(`it`)) || null;
+    }
+
+    function speakItalianText(text, paragraphId) {
+      const notice = document.getElementById(`tts-notice`);
+      if (!(`speechSynthesis` in window) || typeof SpeechSynthesisUtterance === `undefined`) {
+        if (notice) notice.removeAttribute(`hidden`);
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        clearSpeakingStyles();
+
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = `it-IT`;
+        utter.rate = isSlowSpeech ? 0.8 : 0.98;
+        const itVoice = pickItalianVoice();
+        if (itVoice) utter.voice = itVoice;
+
+        if (paragraphId) {
+          currentSpeakId = paragraphId;
+          const btn = document.getElementById(`audio-btn-${paragraphId}`);
+          const lbl = document.getElementById(`audio-label-${paragraphId}`);
+          if (btn) btn.classList.add(`is-speaking`);
+          if (lbl) lbl.textContent = `در حال پخش... (توقف)`;
+        }
+
+        utter.onend = () => {
+          clearSpeakingStyles();
+        };
+        utter.onerror = () => {
+          clearSpeakingStyles();
+        };
+
+        window.speechSynthesis.speak(utter);
+      } catch (err) {
+        clearSpeakingStyles();
+        if (notice) notice.removeAttribute(`hidden`);
+      }
+    }
+
+    function clearSpeakingStyles() {
+      if (currentSpeakId) {
+        const btn = document.getElementById(`audio-btn-${currentSpeakId}`);
+        const lbl = document.getElementById(`audio-label-${currentSpeakId}`);
+        if (btn) btn.classList.remove(`is-speaking`);
+        if (lbl) lbl.textContent = `پخش صوت ایتالیایی`;
+      }
+      currentSpeakId = null;
+    }
+
+    function toggleSpeakParagraph(paragraphId) {
+      if (currentSpeakId === paragraphId && `speechSynthesis` in window) {
+        window.speechSynthesis.cancel();
+        clearSpeakingStyles();
+        return;
+      }
+      const text = buildParagraphSpeechText(paragraphId);
+      speakItalianText(text, paragraphId);
+    }
+
+    function toggleSpeechSpeed() {
+      isSlowSpeech = !isSlowSpeech;
+      const btns = document.querySelectorAll(`.btn-speed`);
+      btns.forEach((b) => {
+        b.classList.toggle(`is-slow`, isSlowSpeech);
+        b.textContent = isSlowSpeech ? `0.8×` : `1.0×`;
+      });
+    }
+
+    /* Non-alert two-step Reset */
+    function handleResetGame(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        const span = btn.querySelector(`span`);
+        if (span) span.textContent = `برای تأیید دوباره کلیک کنید`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            const s = btn.querySelector(`span`);
+            if (s) s.textContent = `شروع دوباره داستان`;
+          }
+        }, 4000);
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      const span = btn.querySelector(`span`);
+      if (span) span.textContent = `شروع دوباره داستان`;
+
+      if (`speechSynthesis` in window) window.speechSynthesis.cancel();
+      clearSpeakingStyles();
+
+      appState = {
+        answers: {},
+        score: 0,
+        streak: 0,
+        bestStreak: 0,
+        translationsOpen: {}
+      };
+      renderAllChapters();
+      renderAllFeedbackTrays();
+      updateDashboardAndSummary();
+      saveStateSafe();
+      window.scrollTo({ top: 0, behavior: `smooth` });
+    }
+
+    /* Persistence via notebookAppApi */
+    async function saveStateSafe() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        /* ignore persistence error in preview */
+      }
+    }
+
+    function refreshLucideIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    document.addEventListener(`keydown`, (ev) => {
+      if (ev.key === `Escape`) closeVocabModal();
+    });
+
+    async function initApp() {
+      buildQuestionsMap();
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              answers: saved.answers || {},
+              score: Number(saved.score || 0),
+              streak: Number(saved.streak || 0),
+              bestStreak: Number(saved.bestStreak || 0),
+              translationsOpen: saved.translationsOpen || {}
+            };
+          }
+        }
+      } catch (e) {
+        /* start fresh */
+      }
+
+      renderAllChapters();
+      renderAllFeedbackTrays();
+      updateDashboardAndSummary();
+
+      if (`speechSynthesis` in window && typeof window.speechSynthesis.onvoiceschanged !== `undefined`) {
+        window.speechSynthesis.onvoiceschanged = () => { pickItalianVoice(); };
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
